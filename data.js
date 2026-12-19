@@ -18,7 +18,7 @@ const PORTFOLIO_DATA = {
     resumeUrl: "assets/Avinash_Kumar_Resume.pdf",
     socials: [
       { label: "LinkedIn", url: "https://linkedin.com/in/avinash-kumar" },
-      { label: "GitHub", url: "https://github.com/avinash" },
+      { label: "GitHub", url: "https://github.com/Rajputavinash" },
       { label: "Download Resume", url: "assets/Avinash_Kumar_Resume.pdf" },
     ],
     stats: [
@@ -100,7 +100,7 @@ const PORTFOLIO_DATA = {
         { type: "ok", text: "AWS + MySQL session healthy" },
       ],
       liveUrl: "",
-      repoUrl: "https://github.com/avinash",
+      repoUrl: "https://github.com/Rajputavinash",
     },
     {
       id: "qr-indoor-navigation",
@@ -124,7 +124,7 @@ const PORTFOLIO_DATA = {
       mockupTitle: "campus-nav / RouteActivity.java",
       mockupHeading: "Block B -> Lab 304",
       liveUrl: "",
-      repoUrl: "https://github.com/avinash",
+      repoUrl: "https://github.com/Rajputavinash",
     },
     {
       id: "nasa-space-apps-ai",
@@ -152,7 +152,7 @@ const PORTFOLIO_DATA = {
         { label: "domain", val: "Gen AI" },
       ],
       liveUrl: "",
-      repoUrl: "https://github.com/avinash",
+      repoUrl: "https://github.com/Rajputavinash",
     },
     {
       id: "comcast-ops-pipeline",
