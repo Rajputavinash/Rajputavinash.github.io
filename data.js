@@ -14,7 +14,6 @@ const PORTFOLIO_DATA = {
     bioLead:
       "I'm Avinash Kumar — a Computer Science graduate and award-winning Operations Floor Support professional with 2 years at eClerx managing US-based Comcast operations, combining software development fundamentals with team leadership and workflow optimization.",
     email: "akakavinash913533@gmail.com",
-    phone: "+91-9660708950",
     resumeUrl: "assets/Avinash_Kumar_Resume.pdf",
     socials: [
       { label: "LinkedIn", url: "https://linkedin.com/in/avinash-kumar" },
