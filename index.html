@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Avinash Kumar — B.E. Computer Science Engineer & Operations Floor Support professional with 2 years at eClerx handling Comcast US operations."
+    />
+    <meta name="theme-color" content="#0e0f11" />
+    <title>Avinash Kumar — Portfolio</title>
+
+    <!-- Optional clean typography with graceful system fallbacks for offline use -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Prevent flash of wrong theme before first paint
+      (function () {
+        try {
+          const saved = localStorage.getItem("avinash-portfolio-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="brand-link" aria-label="Avinash home">
+          <span id="brand-text">avinash</span><span class="brand-dot">.</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#work" class="nav-link" data-section="work">Work</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+          <a href="#awards" class="nav-link" data-section="awards">Awards</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            title="Toggle light/dark theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#work" class="mobile-nav-link">Work</a>
+          <a href="#about" class="mobile-nav-link">About</a>
+          <a href="#experience" class="mobile-nav-link">Experience</a>
+          <a href="#awards" class="mobile-nav-link">Awards</a>
+          <a href="#contact" class="mobile-nav-link">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-meta reveal">
+                <span class="status-pill">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="hero-availability">Open to opportunities</span>
+                </span>
+                <span class="meta-location mono" id="hero-location">India</span>
+              </div>
+
+              <h1 class="hero-title reveal" id="hero-headline">
+                Building thoughtful software and clean web experiences.
+              </h1>
+
+              <p class="hero-subtitle reveal" id="hero-bio">
+                Software developer focused on fast, reliable applications with clean architecture and sharp interfaces.
+              </p>
+
+              <div class="hero-actions reveal">
+                <a href="#work" class="btn btn-primary">
+                  <span>View Selected Work</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
+                <a
+                  href="assets/Avinash_Kumar_Resume.pdf"
+                  class="btn btn-secondary"
+                  id="hero-resume-btn"
+                  download
+                >
+                  <span>Resume PDF</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <figure class="cat-card reveal" aria-label="Dancing cat video">
+              <div class="cat-card-bar mono">
+                <span class="cat-card-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>vibe.mp4</span>
+                </span>
+                <button
+                  type="button"
+                  class="cat-toggle-btn"
+                  id="cat-toggle-btn"
+                  aria-label="Pause dancing cat video"
+                  aria-pressed="false"
+                >
+                  Pause
+                </button>
+              </div>
+              <div class="cat-video-wrap">
+                <video
+                  id="hero-cat-video"
+                  class="cat-video"
+                  src="assets/dancing-cat.mp4"
+                  poster="assets/dancing-cat-poster.png"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                ></video>
+              </div>
+              <figcaption class="cat-caption mono">
+                <span>Chief Morale Officer &middot; 120 BPM</span>
+                <span class="cat-note" aria-hidden="true">&#9835;</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <dl class="hero-stats reveal" id="hero-stats" aria-label="Highlights"></dl>
+        </div>
+      </section>
+
+      <!-- SELECTED WORK -->
+      <section class="section" id="work" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker mono">01 / Selected Work</p>
+              <h2 class="section-title" id="work-heading">Projects &amp; Builds</h2>
+            </div>
+            <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by category"></div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT & SKILLS -->
+      <section class="section section-bordered" id="about" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="about-layout">
+            <div class="about-copy reveal">
+              <p class="section-kicker mono">02 / About</p>
+              <h2 class="section-title" id="about-heading">Careful engineering meets simple design.</h2>
+              <div class="about-paragraphs" id="about-paragraphs"></div>
+              <div class="principles-grid" id="principles-grid"></div>
+            </div>
+
+            <div class="skills-panel reveal">
+              <h3 class="skills-heading mono">Core Stack &amp; Capabilities</h3>
+              <div class="skills-groups" id="skills-groups"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="section section-bordered" id="experience" aria-labelledby="experience-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker mono">03 / Journey</p>
+              <h2 class="section-title" id="experience-heading">Experience &amp; Focus</h2>
+            </div>
+          </div>
+
+          <div class="timeline" id="experience-timeline"></div>
+
+          <div class="edu-block">
+            <h3 class="edu-heading mono">Education</h3>
+            <div class="education-grid" id="education-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AWARDS & RECOGNITION -->
+      <section class="section section-bordered" id="awards" aria-labelledby="awards-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker mono">04 / Recognition</p>
+              <h2 class="section-title" id="awards-heading">Accomplishments &amp; Awards</h2>
+            </div>
+          </div>
+
+          <div class="awards-grid" id="awards-grid"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section section-bordered contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-info reveal">
+              <p class="section-kicker mono">05 / Contact</p>
+              <h2 class="contact-title" id="contact-heading">
+                Let&rsquo;s build something <em>great</em> together.
+              </h2>
+              <p class="contact-desc">
+                Open to software engineering, operations leadership, and collaborative opportunities. Reach out directly by email, phone, or message.
+              </p>
+
+              <div class="contact-cards">
+                <div class="email-card">
+                  <div>
+                    <span class="email-label mono">Direct Email</span>
+                    <a href="mailto:akakavinash913533@gmail.com" class="email-value" id="contact-email-link">
+                      akakavinash913533@gmail.com
+                    </a>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="email-card" id="contact-phone-card">
+                  <div>
+                    <span class="email-label mono">Phone</span>
+                    <a href="tel:+919660708950" class="email-value" id="contact-phone-link">
+                      +91-9660708950
+                    </a>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="copy-phone-btn">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="social-links" id="social-links"></div>
+            </div>
+
+            <form class="contact-form reveal" id="contact-form" novalidate>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label mono">Name</span>
+                  <input
+                    type="text"
+                    name="name"
+                    id="form-name"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="err-name" aria-live="polite"></span>
+                </label>
+
+                <label class="field">
+                  <span class="field-label mono">Email</span>
+                  <input
+                    type="email"
+                    name="email"
+                    id="form-email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="err-email" aria-live="polite"></span>
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label mono">Message</span>
+                <textarea
+                  name="message"
+                  id="form-message"
+                  rows="5"
+                  placeholder="Tell me a little about what you're working on..."
+                  required
+                ></textarea>
+                <span class="field-error" id="err-message" aria-live="polite"></span>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <span>Send Message</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+                  </svg>
+                </button>
+                <span class="form-note mono">Opens draft or confirms locally</span>
+              </div>
+
+              <div class="form-success" id="form-success" hidden role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy mono">
+          &copy; <span id="footer-year"></span> <span id="footer-name">Avinash</span>. Crafted with clean HTML, CSS &amp; JS.
+        </p>
+        <a href="#top" class="back-to-top mono">Back to top &uarr;</a>
+      </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div
+      class="modal-backdrop"
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog" role="document">
+        <div class="modal-topbar">
+          <div class="modal-meta mono">
+            <span id="modal-number">01</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="modal-category">Web Apps</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="modal-year">2026</span>
+          </div>
+          <div class="modal-controls">
+            <button type="button" class="icon-btn" id="modal-prev" aria-label="Previous project" title="Previous project (←)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="modal-next" aria-label="Next project" title="Next project (→)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal" title="Close (Esc)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-visual" id="modal-visual"></div>
+
+        <div class="modal-body">
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-description" id="modal-description"></p>
+
+          <div class="modal-highlights-wrap">
+            <h4 class="modal-subhead mono">Key Highlights</h4>
+            <ul class="modal-highlights" id="modal-highlights"></ul>
+          </div>
+
+          <div class="tag-list" id="modal-tags"></div>
+
+          <div class="modal-links" id="modal-links"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
