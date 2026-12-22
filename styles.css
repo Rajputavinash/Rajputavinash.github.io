@@ -17,56 +17,60 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark theme (default) */
+/* Dark theme (default — Deep-Space Bridge) */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e0f11;
-  --bg-elevated: #15171b;
-  --bg-card: #131519;
-  --bg-card-hover: #181b20;
-  --bg-glass: rgba(14, 15, 17, 0.78);
-  --surface-subtle: rgba(255, 255, 255, 0.04);
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #f3f1ec;
-  --text-muted: #a2a6b0;
-  --text-dim: #737884;
+  --bg: #040712;
+  --bg-elevated: rgba(11, 17, 34, 0.92);
+  --bg-card: rgba(10, 16, 33, 0.72);
+  --bg-card-hover: rgba(15, 24, 48, 0.86);
+  --bg-glass: rgba(5, 9, 22, 0.76);
+  --surface-subtle: rgba(148, 197, 255, 0.06);
+  --border: rgba(148, 197, 255, 0.14);
+  --border-strong: rgba(148, 197, 255, 0.28);
+  --text: #f3f6fc;
+  --text-muted: #b2bfd4;
+  --text-dim: #7f8ea8;
   --accent: #ff5a36;
   --accent-hover: #ff7050;
-  --accent-soft: rgba(255, 90, 54, 0.13);
+  --accent-soft: rgba(255, 90, 54, 0.15);
+  --hud-cyan: #38bdf8;
+  --hud-cyan-soft: rgba(56, 189, 248, 0.14);
   --success: #34d399;
   --error: #f87171;
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
-  --glow-opacity: 0.16;
-  --preview-bg: #101216;
-  --preview-panel: #181b22;
-  --preview-line: rgba(255, 255, 255, 0.09);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --glow-opacity: 0.18;
+  --preview-bg: rgba(7, 11, 24, 0.88);
+  --preview-panel: rgba(14, 21, 44, 0.86);
+  --preview-line: rgba(148, 197, 255, 0.12);
 }
 
-/* Light theme */
+/* Light theme (High-Orbit Daylight) */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f4ef;
-  --bg-elevated: #ffffff;
-  --bg-card: #fcfbf8;
-  --bg-card-hover: #ffffff;
-  --bg-glass: rgba(246, 244, 239, 0.82);
-  --surface-subtle: rgba(20, 22, 26, 0.04);
-  --border: rgba(20, 22, 26, 0.1);
-  --border-strong: rgba(20, 22, 26, 0.2);
-  --text: #151619;
-  --text-muted: #525660;
-  --text-dim: #6f7480;
+  --bg: #eef2f7;
+  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --bg-card: rgba(255, 255, 255, 0.78);
+  --bg-card-hover: rgba(255, 255, 255, 0.92);
+  --bg-glass: rgba(238, 242, 247, 0.82);
+  --surface-subtle: rgba(15, 23, 42, 0.05);
+  --border: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
   --accent: #d94322;
   --accent-hover: #be3618;
   --accent-soft: rgba(217, 67, 34, 0.1);
+  --hud-cyan: #0284c7;
+  --hud-cyan-soft: rgba(2, 132, 199, 0.12);
   --success: #0d8a5e;
   --error: #dc2626;
-  --shadow-lg: 0 24px 60px rgba(21, 22, 25, 0.14);
-  --glow-opacity: 0.11;
-  --preview-bg: #eeebe3;
-  --preview-panel: #faf9f5;
-  --preview-line: rgba(20, 22, 26, 0.1);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+  --glow-opacity: 0.12;
+  --preview-bg: rgba(226, 232, 240, 0.85);
+  --preview-panel: rgba(248, 250, 252, 0.92);
+  --preview-line: rgba(15, 23, 42, 0.1);
 }
 
 /* Reset */
@@ -82,7 +86,9 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
+  overflow-x: clip;
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
@@ -90,6 +96,201 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 0.28s var(--ease), color 0.28s var(--ease);
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Spaceship Deep-Space Environment & Canopy HUD
+   ========================================================================== */
+
+.space-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 85% 95%, rgba(99, 102, 241, 0.12), transparent 65%),
+    var(--bg);
+}
+
+[data-theme="light"] .space-backdrop {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(2, 132, 199, 0.1), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 85% 95%, rgba(99, 102, 241, 0.08), transparent 65%),
+    var(--bg);
+}
+
+.space-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.space-nebula {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(56, 189, 248, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 82% 24%, rgba(255, 90, 54, 0.11) 0%, transparent 35%),
+    radial-gradient(circle at 52% 78%, rgba(129, 140, 248, 0.15) 0%, transparent 44%);
+  transform: translate3d(0, calc(var(--scroll-p, 0) * -65px), 0);
+  will-change: transform;
+}
+
+[data-theme="light"] .space-nebula {
+  opacity: 0.55;
+}
+
+.space-planet {
+  position: absolute;
+  right: -110px;
+  top: 14%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(186, 230, 253, 0.28) 0%, rgba(56, 189, 248, 0.14) 26%, rgba(15, 23, 42, 0.65) 68%, rgba(4, 7, 18, 0.92) 100%);
+  box-shadow:
+    inset -18px -24px 48px rgba(2, 6, 23, 0.85),
+    0 0 70px rgba(56, 189, 248, 0.14);
+  opacity: 0.55;
+  transform: translate3d(0, calc(var(--scroll-p, 0) * -190px), 0);
+  will-change: transform;
+}
+
+.space-planet::after {
+  content: "";
+  position: absolute;
+  inset: 42% -34%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(186, 230, 253, 0.22);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
+  transform: rotate(-18deg);
+}
+
+[data-theme="light"] .space-planet {
+  opacity: 0.25;
+}
+
+.canopy-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.canopy-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--hud-cyan);
+  opacity: 0.34;
+}
+
+.canopy-tl {
+  top: 12px;
+  left: 12px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.canopy-tr {
+  top: 12px;
+  right: 12px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.canopy-bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.canopy-br {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.flight-telemetry {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.22s var(--ease), color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.flight-telemetry.is-warping {
+  border-color: var(--hud-cyan);
+  color: var(--text);
+  box-shadow: 0 0 22px var(--hud-cyan-soft);
+}
+
+.flight-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hud-cyan);
+  box-shadow: 0 0 8px var(--hud-cyan);
+}
+
+.flight-telemetry.is-warping .flight-dot {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.flight-sep {
+  color: var(--text-dim);
+}
+
+.warp-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p, 0));
+  background: linear-gradient(90deg, var(--hud-cyan), var(--accent));
+  box-shadow: 0 0 12px var(--hud-cyan);
+  pointer-events: none;
+}
+
+.cat-card,
+.hero-stats,
+.project-card,
+.skills-panel,
+.principle-card,
+.edu-card,
+.award-card,
+.buzz-card,
+.email-card,
+.contact-form {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 img,
@@ -1714,6 +1915,10 @@ button {
     transform: none;
     transition: none;
   }
+  .space-nebula,
+  .space-planet {
+    transform: none;
+  }
   .status-dot {
     animation: none;
   }
@@ -1750,6 +1955,11 @@ button {
 }
 
 @media (max-width: 760px) {
+  .canopy-corner,
+  .flight-telemetry {
+    display: none;
+  }
+
   .desktop-nav {
     display: none;
   }

@@ -7,7 +7,7 @@
       name="description"
       content="Portfolio of Avinash Kumar — B.E. Computer Science Engineer & Operations Floor Support professional with 2 years at eClerx handling Comcast US operations."
     />
-    <meta name="theme-color" content="#0e0f11" />
+    <meta name="theme-color" content="#040712" />
     <title>Avinash Kumar — Portfolio</title>
 
     <!-- Optional clean typography with graceful system fallbacks for offline use -->
@@ -18,7 +18,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
     <script>
       // Prevent flash of wrong theme before first paint
       (function () {
@@ -33,6 +33,29 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Spaceship Deep-Space Environment -->
+    <div class="space-backdrop" aria-hidden="true">
+      <canvas id="space-canvas" class="space-canvas"></canvas>
+      <div class="space-nebula"></div>
+      <div class="space-planet"></div>
+    </div>
+
+    <!-- Spaceship Canopy Frame & Live Telemetry -->
+    <div class="canopy-hud" aria-hidden="true">
+      <span class="canopy-corner canopy-tl"></span>
+      <span class="canopy-corner canopy-tr"></span>
+      <span class="canopy-corner canopy-bl"></span>
+      <span class="canopy-corner canopy-br"></span>
+      <div class="flight-telemetry mono" id="flight-telemetry">
+        <span class="flight-dot"></span>
+        <span id="telemetry-sector">SECTOR 00 · BRIDGE</span>
+        <span class="flight-sep">/</span>
+        <span id="telemetry-speed">0.4c CRUISE</span>
+        <span class="flight-sep">/</span>
+        <span id="telemetry-progress">0%</span>
+      </div>
+    </div>
 
     <header class="site-header" id="site-header">
       <div class="container header-inner">
@@ -92,6 +115,7 @@
           <a href="#contact" class="mobile-nav-link">Contact</a>
         </div>
       </nav>
+      <div class="warp-progress" id="warp-progress" aria-hidden="true"></div>
     </header>
 
     <main id="main">
@@ -465,7 +489,7 @@
     <!-- TOAST -->
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="data.js?v=6"></script>
-    <script src="script.js?v=6"></script>
+    <script src="data.js?v=7"></script>
+    <script src="script.js?v=7"></script>
   </body>
 </html>

@@ -592,7 +592,7 @@
     const metaTheme = qs('meta[name="theme-color"]');
 
     const syncMeta = (theme) => {
-      if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#f6f4ef" : "#0e0f11");
+      if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#eef2f7" : "#040712");
     };
 
     syncMeta(document.documentElement.getAttribute("data-theme") || "dark");
@@ -657,7 +657,7 @@
       sections.forEach((sec) => spy.observe(sec));
     }
 
-    // Reveal on scroll
+    // Reveal on scroll (keep everything in/near viewport immediately visible)
     const reveals = qsa(".reveal");
     if ("IntersectionObserver" in window) {
       const revealObs = new IntersectionObserver(
@@ -669,11 +669,226 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
       );
-      reveals.forEach((el) => revealObs.observe(el));
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 80) {
+          el.classList.add("is-visible");
+        } else {
+          revealObs.observe(el);
+        }
+      });
     } else {
       reveals.forEach((el) => el.classList.add("is-visible"));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Spaceship Starfield & Warp Telemetry
+     ------------------------------------------------------------------------ */
+
+  function initSpaceVoyage() {
+    const canvas = qs("#space-canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+
+    const telemetryEl = qs("#flight-telemetry");
+    const sectorEl = qs("#telemetry-sector");
+    const speedEl = qs("#telemetry-speed");
+    const progressEl = qs("#telemetry-progress");
+
+    const sectors = [
+      { id: "top", label: "SECTOR 00 · BRIDGE" },
+      { id: "work", label: "SECTOR 01 · PROJECTS" },
+      { id: "about", label: "SECTOR 02 · SYSTEMS" },
+      { id: "experience", label: "SECTOR 03 · LOGBOOK" },
+      { id: "awards", label: "SECTOR 04 · HONORS" },
+      { id: "contact", label: "SECTOR 05 · COMMS" },
+    ];
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    const depth = 1200;
+    const starCount = 360;
+    const stars = [];
+
+    const starColorsDark = ["#ffffff", "#bae6fd", "#e0e7ff", "#fde68a", "#93c5fd"];
+    const starColorsLight = ["#0f172a", "#0284c7", "#4f46e5", "#64748b"];
+
+    let pointerX = 0;
+    let pointerY = 0;
+    let targetPointerX = 0;
+    let targetPointerY = 0;
+    let lastScrollY = window.scrollY;
+    let warpVelocity = 0;
+
+    function spawnStar(randomZ) {
+      const spread = Math.max(width, height) * 1.15;
+      return {
+        x: (Math.random() - 0.5) * spread * 2,
+        y: (Math.random() - 0.5) * spread * 2,
+        z: randomZ ? Math.random() * depth + 1 : depth,
+        pz: depth,
+        size: Math.random() * 1.7 + 0.5,
+        colorIndex: Math.floor(Math.random() * starColorsDark.length),
+      };
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!stars.length) {
+        for (let i = 0; i < starCount; i += 1) {
+          stars.push(spawnStar(true));
+        }
+      }
+      if (reducedMotion) drawFrame(0);
+    }
+
+    function updateTelemetry() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      document.documentElement.style.setProperty("--scroll-p", progress.toFixed(4));
+
+      if (progressEl) {
+        progressEl.textContent = `${Math.round(progress * 100)}%`;
+      }
+
+      if (sectorEl) {
+        const probeY = window.scrollY + window.innerHeight * 0.35;
+        let currentSector = sectors[0].label;
+        for (const sec of sectors) {
+          const el = qs(`#${sec.id}`);
+          if (el && el.offsetTop <= probeY) {
+            currentSector = sec.label;
+          }
+        }
+        sectorEl.textContent = currentSector;
+      }
+    }
+
+    function drawFrame(speed) {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      const palette = isLight ? starColorsLight : starColorsDark;
+
+      ctx.clearRect(0, 0, width, height);
+
+      pointerX += (targetPointerX - pointerX) * 0.06;
+      pointerY += (targetPointerY - pointerY) * 0.06;
+
+      const cx = width * 0.5 + pointerX * 36;
+      const cy = height * 0.5 + pointerY * 26;
+      const focal = Math.min(width, height) * 0.72;
+
+      for (let i = 0; i < stars.length; i += 1) {
+        const s = stars[i];
+        s.pz = s.z;
+        s.z -= speed;
+
+        if (s.z <= 1) {
+          const fresh = spawnStar(false);
+          s.x = fresh.x;
+          s.y = fresh.y;
+          s.z = depth;
+          s.pz = depth;
+        }
+
+        const sx = (s.x / s.z) * focal + cx;
+        const sy = (s.y / s.z) * focal + cy;
+        const px = (s.x / s.pz) * focal + cx;
+        const py = (s.y / s.pz) * focal + cy;
+
+        if (sx < -60 || sx > width + 60 || sy < -60 || sy > height + 60) {
+          if (s.z < depth * 0.65) {
+            const fresh = spawnStar(false);
+            s.x = fresh.x;
+            s.y = fresh.y;
+            s.z = depth;
+            s.pz = depth;
+          }
+          continue;
+        }
+
+        const depthFactor = 1 - s.z / depth;
+        const alpha = Math.min(1, Math.max(0.26, depthFactor * (isLight ? 0.62 : 1)));
+        const radius = Math.max(0.7, s.size * (0.65 + depthFactor * 1.65));
+        const color = palette[s.colorIndex % palette.length];
+
+        ctx.globalAlpha = alpha;
+        if (speed > 2.0) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = radius * 1.05;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(sx, sy);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+          ctx.fill();
+          if (!isLight && depthFactor > 0.72 && i % 5 === 0) {
+            ctx.globalAlpha = alpha * 0.28;
+            ctx.beginPath();
+            ctx.arc(sx, sy, radius * 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function tick() {
+      warpVelocity *= 0.91;
+      if (warpVelocity < 0.05) warpVelocity = 0;
+
+      const speed = 0.85 + warpVelocity;
+      drawFrame(speed);
+
+      if (speedEl && telemetryEl) {
+        const isWarping = warpVelocity > 0.7;
+        telemetryEl.classList.toggle("is-warping", isWarping);
+        const cSpeed = (0.4 + Math.min(9.5, warpVelocity * 0.35)).toFixed(1);
+        speedEl.textContent = isWarping ? `${cSpeed}c WARP` : `${cSpeed}c CRUISE`;
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", resize);
+    window.addEventListener(
+      "scroll",
+      () => {
+        const delta = Math.abs(window.scrollY - lastScrollY);
+        lastScrollY = window.scrollY;
+        warpVelocity = Math.min(28, warpVelocity + delta * 0.16);
+        updateTelemetry();
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        targetPointerX = (e.clientX / Math.max(1, width) - 0.5) * 2;
+        targetPointerY = (e.clientY / Math.max(1, height) - 0.5) * 2;
+      },
+      { passive: true }
+    );
+
+    resize();
+    updateTelemetry();
+    if (!reducedMotion) {
+      requestAnimationFrame(tick);
     }
   }
 
@@ -798,4 +1013,5 @@
   bindContactForm();
   bindCatVideo();
   bindScrollEffects();
+  initSpaceVoyage();
 })();
