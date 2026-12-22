@@ -1209,6 +1209,12 @@ button {
   gap: 1.1rem;
 }
 
+@media (min-width: 961px) {
+  .buzz-grid .buzz-card:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
 .buzz-card {
   padding: 1.35rem;
   border-radius: var(--radius-md);
