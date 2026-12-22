@@ -288,6 +288,28 @@
         )
         .join("");
     }
+
+    const buzzGrid = qs("#buzz-grid");
+    const buzzCount = qs("#buzz-count");
+    if (buzzCount && Array.isArray(data.buzzAwards)) {
+      buzzCount.textContent = `${data.buzzAwards.length} Recognitions`;
+    }
+    if (buzzGrid && Array.isArray(data.buzzAwards)) {
+      buzzGrid.innerHTML = data.buzzAwards
+        .map(
+          (item) => `
+            <article class="buzz-card reveal">
+              <div class="buzz-card-top">
+                <span class="award-badge mono">${escapeHtml(item.tag)}</span>
+                <span class="buzz-date mono">${escapeHtml(item.date)}</span>
+              </div>
+              <h4 class="award-title">${escapeHtml(item.title)}</h4>
+              <p class="buzz-citation">&ldquo;${escapeHtml(item.citation)}&rdquo;</p>
+              <span class="buzz-from mono">Awarded by ${escapeHtml(item.from)}</span>
+            </article>`
+        )
+        .join("");
+    }
   }
 
   function renderFilters() {

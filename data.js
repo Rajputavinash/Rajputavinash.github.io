@@ -216,6 +216,82 @@ const PORTFOLIO_DATA = {
     },
   ],
 
+  buzzAwards: [
+    {
+      title: "Super Achiever Award",
+      tag: "Top Yearly Performer",
+      date: "Jul 07",
+      from: "Mandeep Singh",
+      citation:
+        "Avinash has been with XM chat for more than an year. While working, he not only ensured that he is delivering outstanding performance but has been a team player too. His hard work, focus, and result-driven approach have made a significant impact. Being a Top Yearly Performer is a testament to his consistency, accountability, and passion for delivering quality outcomes. We truly appreciate his efforts and look forward to his continued success.",
+    },
+    {
+      title: "Well Done",
+      tag: "5 Lines in a Day",
+      date: "Sep 18",
+      from: "Shivam Goyal",
+      citation:
+        "Kudos to the best performing agent for outstanding performance in closing the 5 lines in a day on 17th Sept. Your commitment to excellence truly shines through. I am truly impressed by your outstanding achievements. Great job!",
+    },
+    {
+      title: "Values Award",
+      tag: "LAT Critical Intervals",
+      date: "Dec 16",
+      from: "Mandeep Singh",
+      citation:
+        "Thank you for supporting LAT during Critical Intervals, we really value your contribution",
+    },
+    {
+      title: "Business Special Award",
+      tag: "Client Visit · Top FS",
+      date: "Oct 11",
+      from: "Mandeep Singh",
+      citation: "RNR during John visit - TOP FS",
+    },
+    {
+      title: "Business Special Award",
+      tag: "Same-Day R&R",
+      date: "Dec 09",
+      from: "Mandeep Singh",
+      citation: "Congrats for winning same day RNR",
+    },
+    {
+      title: "Business Special Award",
+      tag: "XM Sales",
+      date: "Nov 07",
+      from: "Mandeep Singh",
+      citation: "thank you for your valuable contribution on xm sales",
+    },
+    {
+      title: "Business Special Award",
+      tag: "Client Visit R&R",
+      date: "Jul 11",
+      from: "Mandeep Singh",
+      citation: "client visit rnr points",
+    },
+    {
+      title: "Business Special Award",
+      tag: "March Fiscal",
+      date: "Apr 21",
+      from: "Mandeep Singh",
+      citation: "Thank you for your valuable contribution - in March fiscal",
+    },
+    {
+      title: "Business Special Award",
+      tag: "October R&R",
+      date: "Nov 01",
+      from: "Mandeep Singh",
+      citation: "Many congratulation for winning oct RNR",
+    },
+    {
+      title: "Business Special Award",
+      tag: "Same-Day Activation R&R",
+      date: "Aug 11",
+      from: "Mandeep Singh",
+      citation: "Congrats for winning same day activation RNR",
+    },
+  ],
+
   experience: [
     {
       period: "Feb 2026 — Aug 2026",
