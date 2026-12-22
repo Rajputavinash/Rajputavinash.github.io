@@ -1182,8 +1182,99 @@ button {
   line-height: 1.55;
 }
 
+.cert-block,
 .buzz-block {
   margin-top: 3rem;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+@media (min-width: 961px) {
+  .cert-grid .cert-card {
+    grid-column: span 2;
+  }
+
+  .cert-grid .cert-card:nth-child(1),
+  .cert-grid .cert-card:nth-child(2) {
+    grid-column: span 3;
+  }
+}
+
+.cert-card {
+  padding: 0;
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.cert-card:hover,
+.cert-card:focus-visible {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  outline: none;
+}
+
+.cert-thumb-wrap {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.cert-thumb {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.35s var(--ease);
+}
+
+.cert-card:hover .cert-thumb {
+  transform: scale(1.02);
+}
+
+.cert-caption {
+  padding: 0.9rem 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cert-caption-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cert-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.cert-meta {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.cert-zoom {
+  font-size: 0.72rem;
+  color: var(--accent);
+  white-space: nowrap;
 }
 
 .buzz-header {
@@ -1249,11 +1340,35 @@ button {
   line-height: 1.58;
 }
 
-.buzz-from {
+.buzz-footer {
   margin-top: auto;
   padding-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.buzz-from {
   font-size: 0.74rem;
   color: var(--text-dim);
+}
+
+.buzz-cert-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease);
+}
+
+.buzz-cert-link:hover,
+.buzz-cert-link:focus-visible {
+  text-decoration: underline;
+  outline: none;
 }
 
 .contact-cards {
@@ -1597,6 +1712,49 @@ button {
   gap: 0.75rem;
 }
 
+.cert-modal-dialog {
+  width: min(100%, 860px);
+}
+
+.cert-modal-stage {
+  padding: 1.25rem;
+  background: var(--preview-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+}
+
+.cert-modal-img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.cert-modal-foot {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cert-modal-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.cert-modal-citation {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
 /* ==========================================================================
    Toast
    ========================================================================== */
@@ -1667,7 +1825,8 @@ button {
   .principles-grid,
   .education-grid,
   .awards-grid,
-  .buzz-grid {
+  .buzz-grid,
+  .cert-grid {
     grid-template-columns: 1fr;
   }
 

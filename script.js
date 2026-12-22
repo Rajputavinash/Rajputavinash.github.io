@@ -259,6 +259,12 @@
       .join("");
   }
 
+  const certItems = Array.isArray(data.buzzAwards)
+    ? data.buzzAwards.filter((item) => Boolean(item.certificateUrl))
+    : [];
+  let activeCertIndex = -1;
+  let lastCertFocusedElement = null;
+
   function renderEducationAndAwards() {
     const eduGrid = qs("#education-grid");
     if (eduGrid && Array.isArray(data.education)) {
@@ -289,6 +295,41 @@
         .join("");
     }
 
+    const certGrid = qs("#cert-grid");
+    const certCount = qs("#cert-count");
+    if (certCount) {
+      certCount.textContent = `${certItems.length} Certificates`;
+    }
+    if (certGrid) {
+      certGrid.innerHTML = certItems
+        .map(
+          (item, index) => `
+            <button
+              type="button"
+              class="cert-card reveal"
+              data-cert-index="${index}"
+              aria-label="View certificate: ${escapeHtml(item.title)} — ${escapeHtml(item.tag)} (${escapeHtml(item.date)})"
+            >
+              <div class="cert-thumb-wrap">
+                <img
+                  class="cert-thumb"
+                  src="${escapeHtml(item.certificateUrl)}"
+                  alt="${escapeHtml(item.certificateAlt || item.title)}"
+                  loading="lazy"
+                />
+              </div>
+              <div class="cert-caption">
+                <div class="cert-caption-main">
+                  <span class="cert-title">${escapeHtml(item.title)}</span>
+                  <span class="cert-meta mono">${escapeHtml(item.tag)} &middot; ${escapeHtml(item.date)}</span>
+                </div>
+                <span class="cert-zoom mono" aria-hidden="true">View &#8599;</span>
+              </div>
+            </button>`
+        )
+        .join("");
+    }
+
     const buzzGrid = qs("#buzz-grid");
     const buzzCount = qs("#buzz-count");
     if (buzzCount && Array.isArray(data.buzzAwards)) {
@@ -296,8 +337,13 @@
     }
     if (buzzGrid && Array.isArray(data.buzzAwards)) {
       buzzGrid.innerHTML = data.buzzAwards
-        .map(
-          (item) => `
+        .map((item) => {
+          const certIndex = item.certificateUrl ? certItems.indexOf(item) : -1;
+          const certBtn =
+            certIndex >= 0
+              ? `<button type="button" class="buzz-cert-link mono" data-cert-index="${certIndex}">View Certificate &rarr;</button>`
+              : "";
+          return `
             <article class="buzz-card reveal">
               <div class="buzz-card-top">
                 <span class="award-badge mono">${escapeHtml(item.tag)}</span>
@@ -305,9 +351,12 @@
               </div>
               <h4 class="award-title">${escapeHtml(item.title)}</h4>
               <p class="buzz-citation">&ldquo;${escapeHtml(item.citation)}&rdquo;</p>
-              <span class="buzz-from mono">Awarded by ${escapeHtml(item.from)}</span>
-            </article>`
-        )
+              <div class="buzz-footer">
+                <span class="buzz-from mono">Awarded by ${escapeHtml(item.from)}</span>
+                ${certBtn}
+              </div>
+            </article>`;
+        })
         .join("");
     }
   }
@@ -487,6 +536,87 @@
       if (e.key === "Escape") closeProjectModal();
       if (e.key === "ArrowLeft") stepModal(-1);
       if (e.key === "ArrowRight") stepModal(1);
+    });
+  }
+
+  function populateCertModal(index) {
+    const item = certItems[index];
+    if (!item) return;
+    activeCertIndex = index;
+
+    qs("#cert-modal-tag").textContent = item.tag;
+    qs("#cert-modal-date").textContent = item.date;
+    qs("#cert-modal-title").textContent = item.title;
+    qs("#cert-modal-citation").textContent = `“${item.citation}” — ${item.from}`;
+
+    const img = qs("#cert-modal-img");
+    img.src = item.certificateUrl;
+    img.alt = item.certificateAlt || item.title;
+
+    qs("#cert-modal-link").href = item.certificateUrl;
+
+    const multiple = certItems.length > 1;
+    qs("#cert-modal-prev").disabled = !multiple;
+    qs("#cert-modal-next").disabled = !multiple;
+  }
+
+  function openCertModal(index, triggerEl) {
+    if (index < 0 || index >= certItems.length) return;
+    const certModal = qs("#cert-modal");
+    if (!certModal) return;
+    lastCertFocusedElement = triggerEl || document.activeElement;
+    populateCertModal(index);
+    certModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    qs("#cert-modal-close").focus();
+  }
+
+  function closeCertModal() {
+    const certModal = qs("#cert-modal");
+    if (!certModal || certModal.hidden) return;
+    certModal.hidden = true;
+    document.body.style.overflow = "";
+    activeCertIndex = -1;
+    if (lastCertFocusedElement && typeof lastCertFocusedElement.focus === "function") {
+      lastCertFocusedElement.focus();
+    }
+  }
+
+  function stepCertModal(delta) {
+    if (certItems.length <= 1) return;
+    const next = (activeCertIndex + delta + certItems.length) % certItems.length;
+    populateCertModal(next);
+  }
+
+  function bindCertModalEvents() {
+    const certModal = qs("#cert-modal");
+    if (!certModal) return;
+
+    const handleTrigger = (e) => {
+      const trigger = e.target.closest("[data-cert-index]");
+      if (!trigger) return;
+      const idx = Number(trigger.dataset.certIndex);
+      if (!Number.isNaN(idx)) openCertModal(idx, trigger);
+    };
+
+    const certGrid = qs("#cert-grid");
+    const buzzGrid = qs("#buzz-grid");
+    if (certGrid) certGrid.addEventListener("click", handleTrigger);
+    if (buzzGrid) buzzGrid.addEventListener("click", handleTrigger);
+
+    qs("#cert-modal-close").addEventListener("click", closeCertModal);
+    qs("#cert-modal-prev").addEventListener("click", () => stepCertModal(-1));
+    qs("#cert-modal-next").addEventListener("click", () => stepCertModal(1));
+
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) closeCertModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (certModal.hidden) return;
+      if (e.key === "Escape") closeCertModal();
+      if (e.key === "ArrowLeft") stepCertModal(-1);
+      if (e.key === "ArrowRight") stepCertModal(1);
     });
   }
 
@@ -698,6 +828,7 @@
   renderFilters();
   renderProjects();
   bindModalEvents();
+  bindCertModalEvents();
   bindThemeToggle();
   bindMobileMenu();
   bindCopyEmail();
