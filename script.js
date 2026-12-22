@@ -295,41 +295,6 @@
         .join("");
     }
 
-    const certGrid = qs("#cert-grid");
-    const certCount = qs("#cert-count");
-    if (certCount) {
-      certCount.textContent = `${certItems.length} Certificates`;
-    }
-    if (certGrid) {
-      certGrid.innerHTML = certItems
-        .map(
-          (item, index) => `
-            <button
-              type="button"
-              class="cert-card reveal"
-              data-cert-index="${index}"
-              aria-label="View certificate: ${escapeHtml(item.title)} — ${escapeHtml(item.tag)} (${escapeHtml(item.date)})"
-            >
-              <div class="cert-thumb-wrap">
-                <img
-                  class="cert-thumb"
-                  src="${escapeHtml(item.certificateUrl)}"
-                  alt="${escapeHtml(item.certificateAlt || item.title)}"
-                  loading="lazy"
-                />
-              </div>
-              <div class="cert-caption">
-                <div class="cert-caption-main">
-                  <span class="cert-title">${escapeHtml(item.title)}</span>
-                  <span class="cert-meta mono">${escapeHtml(item.tag)} &middot; ${escapeHtml(item.date)}</span>
-                </div>
-                <span class="cert-zoom mono" aria-hidden="true">View &#8599;</span>
-              </div>
-            </button>`
-        )
-        .join("");
-    }
-
     const buzzGrid = qs("#buzz-grid");
     const buzzCount = qs("#buzz-count");
     if (buzzCount && Array.isArray(data.buzzAwards)) {
@@ -599,9 +564,7 @@
       if (!Number.isNaN(idx)) openCertModal(idx, trigger);
     };
 
-    const certGrid = qs("#cert-grid");
     const buzzGrid = qs("#buzz-grid");
-    if (certGrid) certGrid.addEventListener("click", handleTrigger);
     if (buzzGrid) buzzGrid.addEventListener("click", handleTrigger);
 
     qs("#cert-modal-close").addEventListener("click", closeCertModal);
